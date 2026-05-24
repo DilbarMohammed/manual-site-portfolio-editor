@@ -1,0 +1,68 @@
+<!-- templates/home.html -->
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dilbar | Video Editor</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">Dilbar</h2>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}">Signup</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+                Hi, I'm <span>Dilbar</span>
+            </h1>
+
+            <h3>Professional Video Editor</h3>
+
+            <p>
+                I create cinematic edits, reels, transitions,
+                gaming edits, and social media content with
+                smooth effects and high quality visuals.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#" class="btn">
+                    View Work
+                </a>
+
+                <a href="#" class="btn secondary-btn">
+                    Contact Me
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <div class="circle"></div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>
